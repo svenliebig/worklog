@@ -30,7 +30,8 @@ else
   LINE="- [ ] $TEXT"
 fi
 
-urlencode() { V="$1" node -p 'encodeURIComponent(process.env.V)'; }
+# osascript ships with macOS, so this works under Raycast's minimal PATH
+urlencode() { osascript -l JavaScript -e 'function run(argv){ return encodeURIComponent(argv[0]) }' -- "$1"; }
 
 # openmode=silent writes without opening the note; open -g keeps Obsidian in the background
 open -g "obsidian://adv-uri?vault=$(urlencode "$VAULT")&daily=true&heading=Today&mode=append&data=$(urlencode "$LINE")&openmode=silent"
