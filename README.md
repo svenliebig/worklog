@@ -33,6 +33,22 @@ new day's *Übertrag* section.
 Daily-notes folder, template wiring and the Templater trigger are all part of
 the committed vault config — there is nothing else to configure.
 
+### Old notes move to `logs/archive/`
+
+Whenever a new daily note is created, the daily template also moves every
+daily note older than one month from `logs/` to `logs/archive/`, so `logs/`
+only shows the recent weeks. Age is taken from the date in the file name,
+not from when the file was last edited. Links to archived notes keep
+working, and the task carry-over still finds the previous note if it has
+already been archived.
+
+Nothing is deleted. To bring a note back, move it to `logs/` in Obsidian's
+file explorer — but it is archived again with the next new daily note as
+long as it is older than one month.
+
+To turn this off, set `ARCHIVE` to `false` in `_templates/daily.md`. The
+one-month cutoff and the target folder are set in the same block.
+
 ### Attachments go to `attachments/`
 
 Images and other files you paste or drop into a note are saved to an
@@ -111,9 +127,10 @@ pick the font under *Settings → Appearance → Font*.
 | Path                  | Purpose                                            |
 | --------------------- | -------------------------------------------------- |
 | `logs/`               | one note per day (`YYYY-MM-DD.md`)                 |
+| `logs/archive/`       | daily notes older than one month, moved automatically |
 | `attachments/`        | pasted images and files, created on first paste    |
 | `Excalidraw/`         | drawings, created by the plugin on first use       |
-| `_templates/daily.md` | daily template, including the carry-over script    |
+| `_templates/daily.md` | daily template, including the carry-over and archive script |
 | `docs/`               | optional setup guides (removed on eject)           |
 | `.obsidian/`          | vault + plugin config (workspace state is ignored) |
 | `eject.sh`            | one-time script to turn the template into a vault  |
