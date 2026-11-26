@@ -8,3 +8,4 @@
 # Obsidian trash
 .trash/
 /.obsidian/graph.json
+/.obsidian/plugins/obsidian-excalidraw-plugin/data.json

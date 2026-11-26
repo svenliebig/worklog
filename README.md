@@ -22,7 +22,8 @@ new day's *Übertrag* section.
    folder. When prompted, trust the vault and **enable community plugins** —
    [Templater](https://github.com/SilentVoid13/Templater) ships preinstalled
    and preconfigured in `.obsidian/` and executes the carry-over logic in the
-   daily template.
+   daily template. The same prompt enables the other bundled plugins,
+   *Advanced URI* and *Excalidraw* (see below).
 
 3. **Open today's note.** Command palette (`Cmd/Ctrl+P`) →
    *Daily notes: Open today's daily note*. This opens the note if it exists,
@@ -31,6 +32,24 @@ new day's *Übertrag* section.
 
 Daily-notes folder, template wiring and the Templater trigger are all part of
 the committed vault config — there is nothing else to configure.
+
+### Drawings with Excalidraw
+
+The [Excalidraw](https://github.com/zsviczian/obsidian-excalidraw-plugin)
+community plugin ships preinstalled and enabled, so a quick sketch or
+diagram can live next to the day's notes instead of in a separate tool.
+Create one via the command palette → *Excalidraw: Create new drawing*, and
+embed it in a note with `![[drawing-name]]`.
+
+The plugin runs with its default settings — the template does not commit a
+configuration for it. Drawings therefore go to an `Excalidraw/` folder in
+the vault root, which the plugin creates on first use; change that under
+*Settings → Excalidraw*.
+
+Don't need it? Turn it off under *Settings → Community plugins*, or
+uninstall it there to also remove the roughly 5 MB plugin from
+`.obsidian/plugins/`.
+
 ## Optional setup / improvements
 ### Open today's note from anywhere
 With the *Advanced URI* community plugin, today's note is reachable via
@@ -79,6 +98,7 @@ pick the font under *Settings → Appearance → Font*.
 | Path                  | Purpose                                            |
 | --------------------- | -------------------------------------------------- |
 | `logs/`               | one note per day (`YYYY-MM-DD.md`)                 |
+| `Excalidraw/`         | drawings, created by the plugin on first use       |
 | `_templates/daily.md` | daily template, including the carry-over script    |
 | `docs/`               | optional setup guides (removed on eject)           |
 | `.obsidian/`          | vault + plugin config (workspace state is ignored) |
