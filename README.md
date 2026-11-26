@@ -33,6 +33,19 @@ new day's *Übertrag* section.
 Daily-notes folder, template wiring and the Templater trigger are all part of
 the committed vault config — there is nothing else to configure.
 
+### Attachments go to `attachments/`
+
+Images and other files you paste or drop into a note are saved to an
+`attachments/` folder in the vault root, instead of landing next to your
+notes in the root (Obsidian's default). Obsidian creates the folder on the
+first paste. This keeps the vault root and `logs/` free of
+`Pasted image ….png` files.
+
+Change it under *Settings → Files and links → Default location for new
+attachments* — for example to a subfolder next to the current note. To
+relocate attachments you already have, move them inside Obsidian's file
+explorer so the links in your notes are updated.
+
 ### Drawings with Excalidraw
 
 The [Excalidraw](https://github.com/zsviczian/obsidian-excalidraw-plugin)
@@ -98,6 +111,7 @@ pick the font under *Settings → Appearance → Font*.
 | Path                  | Purpose                                            |
 | --------------------- | -------------------------------------------------- |
 | `logs/`               | one note per day (`YYYY-MM-DD.md`)                 |
+| `attachments/`        | pasted images and files, created on first paste    |
 | `Excalidraw/`         | drawings, created by the plugin on first use       |
 | `_templates/daily.md` | daily template, including the carry-over script    |
 | `docs/`               | optional setup guides (removed on eject)           |
