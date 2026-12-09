@@ -59,54 +59,6 @@ The script also works as a plain CLI command — see
 [cli-append-worklog.md](cli-append-worklog.md) for usage and how to put it
 on the `PATH`.
 
-## Karabiner-Elements (without Raycast)
-
-Karabiner-Elements can run a shell command on a key press, but it cannot
-ask for text the way Raycast does. The rule below therefore shows a small
-macOS dialog for the text and passes the answer to the vault's script.
-Save it as
-`~/.config/karabiner/assets/complex_modifications/obsidian-add-to-worklog.json`:
-
-```json
-{
-  "title": "Obsidian add to worklog",
-  "rules": [
-    {
-      "description": "SUPER+T: add a task to today's worklog note",
-      "manipulators": [
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "t",
-            "modifiers": {
-              "mandatory": ["left_command", "left_control", "left_option", "left_shift"]
-            }
-          },
-          "to": [
-            {
-              "shell_command": "t=$(osascript -e 'text returned of (display dialog \"Add to worklog:\" default answer \"\")') && [ -n \"$t\" ] && '/path/to/vault/.obsidian/scripts/add-to-worklog.sh' \"$t\""
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
-
-Adapt the path to the script and `mandatory` to the modifiers of your own
-"super" key. Then enable the rule under *Karabiner-Elements → Settings →
-Complex Modifications → Add predefined rule*.
-
-Pressing *Cancel* or leaving the field empty adds nothing. The dialog
-takes the text only; for a task with a link, use the script from the
-terminal. How to adapt the rule to a super key that is a Karabiner layer
-is described in [karabiner-meetings.md](karabiner-meetings.md).
-
-If the dialog opens behind other windows, it was started by a background
-process without focus; click it once, or keep the Raycast command for
-this one.
-
 ## Troubleshooting
 
 - **Nothing happens** — same checks as in

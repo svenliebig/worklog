@@ -50,47 +50,6 @@ open "obsidian://adv-uri?vault=worklog&daily=true"
 Wrap it in a shell alias (e.g. `alias today='open "obsidian://..."'`) if you
 live in the terminal.
 
-## Karabiner-Elements (without Raycast)
-
-Karabiner-Elements can run a shell command on a key press, so it can open
-the URL directly. Save this as
-`~/.config/karabiner/assets/complex_modifications/obsidian-daily-note.json`:
-
-```json
-{
-  "title": "Obsidian daily note",
-  "rules": [
-    {
-      "description": "SUPER+D: open today's worklog note",
-      "manipulators": [
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "d",
-            "modifiers": {
-              "mandatory": ["left_command", "left_control", "left_option", "left_shift"]
-            }
-          },
-          "to": [
-            {
-              "shell_command": "open 'obsidian://adv-uri?vault=worklog&daily=true'"
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
-
-Adapt `vault=worklog` to the vault's folder name and `mandatory` to the
-modifiers of your own "super" key. Then enable the rule under
-*Karabiner-Elements → Settings → Complex Modifications → Add predefined
-rule*.
-
-How to adapt the rule to a super key that is a Karabiner layer is
-described in [karabiner-meetings.md](karabiner-meetings.md).
-
 ## Troubleshooting
 
 - **Nothing happens / vault picker appears** — the vault must have been
