@@ -5,5 +5,6 @@
     "heading-spacing"
   ],
   "monospaceFontFamily": "CaskaydiaCove Nerd Font,Cascadia Code",
-  "interfaceFontFamily": "IBM Plex Sans"
+  "interfaceFontFamily": "IBM Plex Sans",
+  "showRibbon": true
 }
