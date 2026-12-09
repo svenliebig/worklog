@@ -1,0 +1,20 @@
+filters:
+  and:
+    - file.inFolder("meetings/other")
+properties:
+  note.date:
+    displayName: Date
+  note.tags:
+    displayName: Tags
+  file.name:
+    displayName: Meeting
+views:
+  - type: table
+    name: All
+    order:
+      - date
+      - file.name
+      - tags
+    sort:
+      - property: date
+        direction: DESC

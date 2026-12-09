@@ -1,0 +1,6 @@
+{
+  "types": {
+    "date": "date",
+    "interval": "number"
+  }
+}

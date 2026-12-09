@@ -1,7 +1,7 @@
 {
   "data_version": 2,
   "command_timeout": 5,
-  "templates_folder": "",
+  "templates_folder": "_templates",
   "templates_pairs": [],
   "trigger_on_file_creation_mode": "folder",
   "auto_jump_to_cursor": false,
@@ -12,13 +12,19 @@
     {
       "folder": "logs",
       "template": "_templates/daily.md"
+    },
+    {
+      "folder": "people",
+      "template": "_templates/person.md"
     }
   ],
   "file_templates": [],
   "syntax_highlighting": true,
   "syntax_highlighting_mobile": false,
   "enabled_templates_hotkeys": [],
-  "startup_templates": [],
+  "startup_templates": [
+    "_templates/meeting.md"
+  ],
   "intellisense_render": "1",
   "ignore_folders_on_creation": []
 }

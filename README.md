@@ -49,6 +49,69 @@ long as it is older than one month.
 To turn this off, set `ARCHIVE` to `false` in `_templates/daily.md`. The
 one-month cutoff and the target folder are set in the same block.
 
+### Meetings
+
+The command palette (`Cmd/Ctrl+P`) has a set of *Meetings:* commands that
+open the right note for a meeting, creating it if needed:
+
+| Command | What happens |
+| --- | --- |
+| *Meetings: New 1:1* | Pick a team member. Opens their 1:1 note for today or the next planned one; if there is none, creates today's from `_templates/1on1.md`. |
+| *Meetings: New 1:1 with My Lead* | Same, for the person with `role: lead`. |
+| *Meetings: Plan or Move Next 1:1* | Pick a person and a date. Creates the note for the next session, so you can collect topics ahead of time. If a session is already planned, it is moved to the new date instead. |
+| *Meetings: New Meeting* | Asks for a title and creates `meetings/other/<today> <title>.md` without a template. |
+| *Meetings: New Person* | Asks for a name and a role and creates the person's note in `people/` (see below). |
+| *Meetings: Open Picker* | One menu with the four meeting commands above, meant for a single hotkey. |
+
+**One-time step per device:** the commands are registered by a Templater
+*startup template*, which Templater only runs after you allow it. Turn on
+*Settings → Templater → Enable startup templates* and restart Obsidian.
+Without it the commands do not exist.
+
+**Your team is the `people/` folder.** It holds one note per person, named
+after them. Add one with the command *Meetings: New Person* (`Cmd/Ctrl+P`),
+which asks for a name and whether they are a team member or your lead. Or
+create a note in `people/` by hand. Either way it gets this from
+`_templates/person.md`:
+
+```yaml
+role: team      # or: lead
+interval: 2     # usual weeks between 1:1s, used as the suggested next date
+```
+
+followed by a list of all 1:1s with that person. Someone leaves or joins:
+delete or add their note. Renaming a person note does not rename their
+existing 1:1 notes, so rename those too.
+
+**1:1 notes** live in `meetings/1on1/` as `YYYY-MM-DD Person Name.md` with
+the properties `type`, `person`, `date` and `tags`. The file name is what
+the commands go by, so move a session with *Plan or Move Next 1:1* rather
+than by editing the date. Add a tag such as `feedback` to the `tags`
+property to mark a session.
+
+**The lists** are two [Bases](https://help.obsidian.md/bases) files:
+
+- `meetings/1on1s.base` — all 1:1s, newest first, with the views *All*,
+  *Upcoming*, *By person* and *Feedback*. Use the filter button to narrow
+  it down to one person or any tag.
+- `meetings/meetings.base` — all other meetings, newest first.
+
+Folders, the default interval and the menu are set at the top of
+`_templates/meeting.md`; restart Obsidian after changing that file. To
+remove the feature, delete the entry under *Settings → Templater → Startup
+templates*.
+
+To open the picker with a global hotkey from any app, see
+[Meeting picker from anywhere](#meeting-picker-from-anywhere).
+
+### Templates are protected in `_templates/`
+
+Templater's *Template folder location* is set to `_templates`. This stops
+Templater from executing a template file itself when it appears in the
+vault while Obsidian is open (for example after a `git pull`), which would
+replace the template with its own output. Keep your own templates in that
+folder.
+
 ### Attachments go to `attachments/`
 
 Images and other files you paste or drop into a note are saved to an
@@ -103,6 +166,15 @@ CLI too.
 Full walkthrough: [docs/raycast-append-worklog.md](docs/raycast-append-worklog.md),
 CLI usage and `PATH` setup: [docs/cli-append-worklog.md](docs/cli-append-worklog.md).
 
+### Meeting picker from anywhere
+
+The vault ships a second Raycast script command,
+`.obsidian/scripts/meeting.sh`. It brings Obsidian to the front and opens
+the [meeting picker](#meetings). Give it a global hotkey in Raycast, or
+map a key to it with Karabiner-Elements.
+
+Full walkthrough: [docs/raycast-meetings.md](docs/raycast-meetings.md).
+
 ### Nicer fonts
 
 Fonts that work well for this vault:
@@ -130,7 +202,15 @@ pick the font under *Settings → Appearance → Font*.
 | `logs/archive/`       | daily notes older than one month, moved automatically |
 | `attachments/`        | pasted images and files, created on first paste    |
 | `Excalidraw/`         | drawings, created by the plugin on first use       |
+| `people/`             | one note per team member and lead, created by you  |
+| `meetings/1on1/`      | 1:1 notes (`YYYY-MM-DD Person Name.md`)            |
+| `meetings/other/`     | all other meeting notes (`YYYY-MM-DD Title.md`)    |
+| `meetings/*.base`     | the 1:1 list and the list of other meetings        |
 | `_templates/daily.md` | daily template, including the carry-over and archive script |
+| `_templates/meeting.md` | startup template that registers the *Meetings:* commands |
+| `_templates/1on1.md`  | template for a 1:1 note                            |
+| `_templates/person.md` | template for a note in `people/`                  |
+| `.obsidian/scripts/`  | Raycast script commands (worklog, meeting picker)  |
 | `docs/`               | optional setup guides (removed on eject)           |
 | `.obsidian/`          | vault + plugin config (workspace state is ignored) |
 | `eject.sh`            | one-time script to turn the template into a vault  |

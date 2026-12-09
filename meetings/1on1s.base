@@ -1,0 +1,73 @@
+filters:
+  and:
+    - file.inFolder("meetings/1on1")
+properties:
+  note.date:
+    displayName: Date
+  note.person:
+    displayName: Person
+  note.tags:
+    displayName: Tags
+  file.name:
+    displayName: Note
+views:
+  - type: table
+    name: All
+    order:
+      - date
+      - person
+      - tags
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Upcoming
+    filters:
+      and:
+        - note.date >= today()
+    order:
+      - date
+      - person
+      - tags
+      - file.name
+    sort:
+      - property: date
+        direction: ASC
+  - type: table
+    name: By person
+    groupBy:
+      property: person
+      direction: ASC
+    order:
+      - date
+      - tags
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Feedback
+    filters:
+      and:
+        - file.hasTag("feedback")
+    order:
+      - date
+      - person
+      - tags
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Person
+    filters:
+      and:
+        - note.person == this
+    order:
+      - date
+      - tags
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
